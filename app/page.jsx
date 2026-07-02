@@ -338,17 +338,6 @@ export default function FBSPartnerReport() {
             <a href="mailto:denis@fsummit.net" className="btn-accent">Partner with us →</a>
             <a href="#summary" className="btn-primary">Explore the Report</a>
           </div>
-          <div className="hero-stats">
-            {HERO_STATS.map((s, i) => (
-              <React.Fragment key={s.label}>
-                {i > 0 && <div className="hs-div" />}
-                <div className="hs-item">
-                  <span className="hs-num"><CountUp value={s.value} suffix={s.suffix} /></span>
-                  <span className="hs-lbl">{s.label}</span>
-                </div>
-              </React.Fragment>
-            ))}
-          </div>
         </div>
       </div>
 
@@ -358,8 +347,13 @@ export default function FBSPartnerReport() {
         lead="Post-event intelligence from the Freedom Business Summit 2026 — USA Edition. 91 completed intent surveys, scored and segmented across jurisdiction, timeline, financial readiness and role.">
         <div className="overview-banner">
           <div className="ob-item">
+            <div className="ob-num">364</div>
+            <div className="ob-lbl">👥 Registered Attendees</div>
+          </div>
+          <div className="ob-div" />
+          <div className="ob-item">
             <div className="ob-num">91</div>
-            <div className="ob-lbl">📝 Qualified Surveys</div>
+            <div className="ob-lbl">📝 Qualified Survey Submissions</div>
           </div>
           <div className="ob-div" />
           <div className="ob-item">
@@ -368,18 +362,13 @@ export default function FBSPartnerReport() {
           </div>
           <div className="ob-div" />
           <div className="ob-item">
-            <div className="ob-num">6</div>
-            <div className="ob-lbl">🌍 Jurisdictions Tracked</div>
+            <div className="ob-num">12</div>
+            <div className="ob-lbl">🎙 Sessions</div>
           </div>
           <div className="ob-div" />
           <div className="ob-item">
-            <div className="ob-num">31</div>
-            <div className="ob-lbl">🔥 Hot-Tier Leads</div>
-          </div>
-          <div className="ob-div" />
-          <div className="ob-item">
-            <div className="ob-num">10</div>
-            <div className="ob-lbl">📊 Report Sections</div>
+            <div className="ob-num">9</div>
+            <div className="ob-lbl">⏱ Hours Streamed</div>
           </div>
         </div>
         <div className="overview-highlights">
@@ -408,8 +397,8 @@ export default function FBSPartnerReport() {
         title="91 Submissions. One Clear Picture."
         lead="Pre-qualified, scored, and tiered. Every data point in this report comes from a structured intent survey completed at the June 2026 event — not a raw registration list.">
         <div className="exec-narrative">
-          <p>The Freedom Business Summit 2026 USA Edition attracted a highly specific audience: founders, owners and C-suite professionals actively planning a global mobility move. The dominant profile is a US-based operator, earning $150K–$300K, 9–12 months from action, and pulled in by one promise — a second residency or passport paired with offshore business structure.</p>
-          <p>74% are outbound, headed to Europe (Malta, Portugal, Greece) or the Caribbean. 26% are inbound: foreign nationals pursuing EB-5 or E-2 treaty investor visas. These two segments are fundamentally different audiences and must not be mixed in the same campaign or partner conversation.</p>
+          <p>The Freedom Business Summit 2026 USA Edition attracted a highly specific audience: founders, owners and C-suite professionals actively planning a global mobility move. The dominant profile is a US-based operator, earning <span className="hl-num">$150K–$300K</span>, <span className="hl-num">9–12 months</span> from action, and pulled in by one promise — a second residency or passport paired with offshore business structure.</p>
+          <p><span className="hl-num">74%</span> are outbound, headed to Europe (Malta, Portugal, Greece) or the Caribbean. <span className="hl-num">26%</span> are inbound: foreign nationals pursuing EB-5 or E-2 treaty investor visas. These two segments are fundamentally different audiences and must not be mixed in the same campaign or partner conversation.</p>
         </div>
         <div className="snapshot-grid">
           <div className="snap-card snap-card--dark">
@@ -1175,6 +1164,7 @@ footer p{font-size:13px;color:rgba(255,255,255,.35);}
 .exec-narrative{max-width:780px;margin-bottom:32px;}
 .exec-narrative p{font-size:15.5px;color:var(--muted);line-height:1.75;margin-bottom:14px;}
 .exec-narrative p:last-child{margin-bottom:0;}
+.hl-num{font-weight:800;color:var(--ink);background:#f1f5f9;border:1px solid #e2e8f0;border-radius:5px;padding:1px 7px;white-space:nowrap;font-size:.97em;}
 
 /* METHODOLOGY */
 .method-table{background:#fff;border:1.5px solid var(--border);border-radius:18px;overflow:hidden;margin-bottom:16px;}
