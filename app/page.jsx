@@ -143,6 +143,41 @@ const SUMMITS = [
   { when: "Q1 2027", title: "🇪🇺 Europe Edition", desc: "Golden visas, Malta / Portugal / Greece, jurisdictional arbitrage." },
 ];
 
+const METHODOLOGY = [
+  { label: "Event", value: "Freedom Business Summit 2026 — USA Edition" },
+  { label: "Format", value: "Virtual · 2 days · June 28–29, 2026" },
+  { label: "Data type", value: "Post-event multi-question intent survey — not raw registrations" },
+  { label: "Sample size", value: "91 fully completed surveys" },
+  { label: "Scoring model", value: "0–73 point lead score across 5 weighted dimensions" },
+  { label: "Tier thresholds", value: "Hot ≥ 49 · Warm 36–48 · Qualified 25–35 · Nurture < 25" },
+  { label: "Score mean / median", value: "35 · 34" },
+  { label: "Compiled", value: "July 2026" },
+];
+
+const SCORING_DIMS = [
+  { label: "Timeline urgency", weight: "High weight", desc: "Time to move: immediate through 12+ months out" },
+  { label: "Financial readiness", weight: "High weight", desc: "Capital stage: fully allocated through early planning" },
+  { label: "Jurisdiction specificity", weight: "Medium weight", desc: "Named 1+ specific program vs. general interest only" },
+  { label: "Engagement intent", weight: "Medium weight", desc: "Post-summit commitment: playbook, sessions, partner intro" },
+  { label: "Profile match", weight: "Standard weight", desc: "Role and income relative to minimum program thresholds" },
+];
+
+const MARKET_CONTEXT = [
+  { icon: "📈", title: "Record Outbound Mobility Demand", desc: "US citizenship renunciations and second-residency applications hit generational highs in 2023–24. Tax complexity, geopolitical hedging and lifestyle arbitrage are compounding — this audience is not a trend, it is a structural shift." },
+  { icon: "🏰", title: "European Programs in Transition", desc: "Portugal ended its real-estate golden visa route. Greece caps remain open. Malta ENI stays selective and premium. The window is real and finite — urgency is structural, not manufactured. Partners who own the audience now own the conversion window." },
+  { icon: "🌴", title: "Caribbean Acceleration", desc: "3–6 month passport timelines and E-2 treaty routes back into the US make Grenada and other Caribbean CBI the fastest-growing segment for US holders seeking passport optionality. 16 of 22 Caribbean-interested respondents are US nationals." },
+  { icon: "🇺🇸", title: "The Inbound Engine (EB-5 / E-2)", desc: "26% of FBS respondents are foreign nationals seeking US entry via investor visas. This segment has decoupled from the outbound flow — it needs its own funnel, separate messaging, and partners who specialise in US immigration, not global mobility." },
+];
+
+const DATA_ROOM_ITEMS = [
+  { icon: "📊", title: "Full Anonymised Dataset", desc: "91 scored records as CSV and Airtable. Lead score, tier, jurisdiction interest, timeline, role and financial readiness — every field included." },
+  { icon: "📍", title: "Jurisdiction Sub-Reports", desc: "Malta, Portugal, Caribbean and EB-5 segments as standalone PDFs, split by mobility direction, near-term readiness and lead tier." },
+  { icon: "🧮", title: "Scoring Methodology Doc", desc: "Full 0–73 model: dimension weights, tier thresholds and how to prioritise the hot-tier hand-off list for immediate partner outreach." },
+  { icon: "🤝", title: "Partner Routing Guide", desc: "Recommended partner–audience alignment by jurisdiction, role and budget stage. Who to call, which product to lead with, and what objections to pre-empt." },
+  { icon: "📬", title: "Post-Summit Playbook Bundle", desc: "87% pre-committed to this bundle. Access to the intelligence product participants were promised — position your offer inside the follow-up sequence." },
+  { icon: "🔄", title: "Next Edition Preview", desc: "Caribbean Edition (Sep 2026) early registration profile — advance visibility into incoming audience composition before the event runs." },
+];
+
 /* ─────────────────────────── HOOKS ─────────────────────────── */
 
 function useInView(threshold = 0.15) {
@@ -369,9 +404,13 @@ export default function FBSPartnerReport() {
       <div className="divider" />
 
       {/* ── 01 EXECUTIVE SUMMARY ── */}
-      <Sec id="summary" num="01" badge="📊 Key Metrics" shaded
-        title="Six Numbers That Define This Audience"
-        lead="91 deep-intent submissions from founders, owners and C-suite professionals actively planning a global mobility move. The median respondent is 9 to 12 months from action, building a budget, and pulled in by a single promise: a second residency or passport.">
+      <Sec id="summary" num="01" badge="📋 Executive Summary" shaded
+        title="91 Submissions. One Clear Picture."
+        lead="Pre-qualified, scored, and tiered. Every data point in this report comes from a structured intent survey completed at the June 2026 event — not a raw registration list.">
+        <div className="exec-narrative">
+          <p>The Freedom Business Summit 2026 USA Edition attracted a highly specific audience: founders, owners and C-suite professionals actively planning a global mobility move. The dominant profile is a US-based operator, earning $150K–$300K, 9–12 months from action, and pulled in by one promise — a second residency or passport paired with offshore business structure.</p>
+          <p>74% are outbound, headed to Europe (Malta, Portugal, Greece) or the Caribbean. 26% are inbound: foreign nationals pursuing EB-5 or E-2 treaty investor visas. These two segments are fundamentally different audiences and must not be mixed in the same campaign or partner conversation.</p>
+        </div>
         <div className="snapshot-grid">
           <div className="snap-card snap-card--dark">
             <div className="snap-num"><CountUp value={82} suffix="%" /></div>
@@ -411,8 +450,57 @@ export default function FBSPartnerReport() {
 
       <div className="divider" />
 
-      {/* ── 02 AUDIENCE PROFILE ── */}
-      <Sec id="audience" num="02" badge="👥 Audience Profile" shaded
+      {/* ── 02 METHODOLOGY & SAMPLE ── */}
+      <Sec id="methodology" num="02" badge="🔬 Methodology & Sample"
+        title="How This Data Was Collected"
+        lead="Every data point in this report comes from a structured multi-question intent survey completed by attendees of the June 28–29 event. This is not registration data — it is self-reported intent, scored and tiered against a standardised model.">
+        <div className="method-table">
+          {METHODOLOGY.map((r) => (
+            <div className="method-row" key={r.label}>
+              <div className="method-label">{r.label}</div>
+              <div className="method-value">{r.value}</div>
+            </div>
+          ))}
+        </div>
+        <div className="panel-title" style={{marginTop:"28px",marginBottom:"16px"}}>🧮 Lead Scoring — Five Weighted Dimensions (0–73 Total)</div>
+        <div className="scoring-grid">
+          {SCORING_DIMS.map((d) => (
+            <div className="score-card" key={d.label}>
+              <div className="score-label">{d.label}</div>
+              <div className="score-weight">{d.weight}</div>
+              <div className="score-desc">{d.desc}</div>
+            </div>
+          ))}
+        </div>
+        <Takeaway>
+          A score of <strong>36+ (Warm tier) means the respondent named a specific jurisdiction, has begun budgeting, and committed to at least one post-event action.</strong> That is the minimum threshold for a warm partner introduction.
+        </Takeaway>
+      </Sec>
+
+      <div className="divider" />
+
+      {/* ── 03 STRATEGIC MARKET CONTEXT ── */}
+      <Sec id="context" num="03" badge="🌐 Strategic Market Context" shaded
+        title="Why This Audience Is Here and Why Partners Should Care"
+        lead="Global mobility demand is structural, not cyclical. Four macro forces are converging — and the FBS audience sits at the intersection of all of them.">
+        <div className="context-grid">
+          {MARKET_CONTEXT.map((c) => (
+            <div className="context-card" key={c.title}>
+              <div className="context-icon">{c.icon}</div>
+              <div className="context-title">{c.title}</div>
+              <div className="context-desc">{c.desc}</div>
+            </div>
+          ))}
+        </div>
+        <Takeaway>
+          <strong>The FBS audience is not "interested in mobility" — they are structuring a move.</strong> Partners who show up with a roadmap (not just a product pitch) will win the relationship before the competition arrives.
+        </Takeaway>
+      </Sec>
+
+      <div className="divider" />
+
+      {/* ── 04 AUDIENCE COMPOSITION ── */}
+      <Sec id="audience" num="04" badge="👥 Audience Composition" shaded
         title="Who Is the Audience?"
         lead="High-income, action-oriented globalists. Tax efficiency and additional mobility options while scaling internationally.">
 
@@ -461,8 +549,8 @@ export default function FBSPartnerReport() {
 
       <div className="divider" />
 
-      {/* ── 03 FINANCIAL CAPACITY ── */}
-      <Sec id="financial" num="03" badge="💰 Financial Capacity"
+      {/* ── 05 FINANCIAL READINESS ── */}
+      <Sec id="financial" num="05" badge="💰 Financial Readiness"
         title="A Buying Audience with Capital to Deploy"
         lead="High-income operators with the runway to fund CBI and golden visas — but psychologically uncommitted. Financial readiness is the truer signal than income bracket.">
 
@@ -503,8 +591,8 @@ export default function FBSPartnerReport() {
 
       <div className="divider" />
 
-      {/* ── 04 LEAD QUALITY ── */}
-      <Sec id="quality" num="04" badge="🎯 Lead Quality" shaded
+      {/* ── 06 LEAD QUALITY & FUNNEL SEGMENTATION ── */}
+      <Sec id="quality" num="06" badge="🎯 Lead Quality & Funnel Segmentation" shaded
         title="A Scored, Tiered Pipeline Ready for Partner Routing"
         lead="Every submission carries a 0–73 lead score (mean 35, median 34). The distribution gives partners a clean priority rail — Hot to Nurture — with no guesswork.">
         <div className="tier-grid">
@@ -538,8 +626,8 @@ export default function FBSPartnerReport() {
 
       <div className="divider" />
 
-      {/* ── 05 MOBILITY STRATEGY & TIMELINE ── */}
-      <Sec id="strategy" num="05" badge="🧭 Mobility Strategy & Timeline"
+      {/* ── 07 MOBILITY STRATEGY & TIMELINE ── */}
+      <Sec id="strategy" num="07" badge="🧭 Mobility Strategy & Timeline"
         title="34% Are Immediately Actionable — 66% Require a Nurture Play"
         lead="Self-description across all 91 respondents. The critical variable: mobility direction. It determines messaging, partner type, and everything downstream.">
 
@@ -587,8 +675,8 @@ export default function FBSPartnerReport() {
 
       <div className="divider" />
 
-      {/* ── 06 CORE INTENT ── */}
-      <Sec id="intent" num="06" badge="💡 Core Intent" shaded
+      {/* ── 08 CORE INTENT ── */}
+      <Sec id="intent" num="08" badge="💡 Core Intent" shaded
         title="What They Came to Find"
         lead="Priority needs are multi-select, as a share of all 91 respondents. The headline magnet is a second passport — but borderless-business help is right behind it and easy to underestimate.">
         <div className="intent-viz">
@@ -603,8 +691,8 @@ export default function FBSPartnerReport() {
 
       <div className="divider" />
 
-      {/* ── 07 JURISDICTION INTELLIGENCE ── */}
-      <Sec id="jurisdiction" num="07" badge="📍 Jurisdiction Intelligence"
+      {/* ── 09 JURISDICTION DEMAND ── */}
+      <Sec id="jurisdiction" num="09" badge="📍 Jurisdiction Demand"
         title="Three Distinct Audiences Require Three Separate Playbooks"
         lead="Jurisdiction interest is multi-select. The four programs below represent meaningful, move-ready demand clusters — with minimal overlap between them.">
         <div className="juris-grid">
@@ -639,8 +727,8 @@ export default function FBSPartnerReport() {
 
       <div className="divider" />
 
-      {/* ── 08 DECISION MAKERS ── */}
-      <Sec id="roles" num="08" badge="👔 Decision Makers" shaded
+      {/* ── 10 DECISION MAKERS ── */}
+      <Sec id="roles" num="10" badge="👔 Decision Makers" shaded
         title="This Is a Buying Audience — Not a Research Audience"
         lead="Over half are founder-level decision-makers who can say yes without a committee. The pitch is personal freedom plus business leverage, not enterprise procurement.">
 
@@ -673,8 +761,8 @@ export default function FBSPartnerReport() {
 
       <div className="divider" />
 
-      {/* ── 09 KEY FINDINGS ── */}
-      <Sec id="findings" num="09" badge="🗝️ Verdict"
+      {/* ── 11 KEY FINDINGS ── */}
+      <Sec id="findings" num="11" badge="🗝️ Verdict"
         title="Six Findings Every Partner Should Internalize"
         lead="If you read nothing else, read these. They define the campaign strategy, messaging hierarchy, and partner routing logic for every program that follows.">
         <div className="findings-list">
@@ -695,8 +783,37 @@ export default function FBSPartnerReport() {
 
       <div className="divider" />
 
-      {/* ── 10 SUMMIT SERIES ── */}
-      <Sec id="series" num="10" badge="🚀 Execution Layer" shaded
+      {/* ── DATA ROOM / CONTACT CTA ── */}
+      <section className="dr-section" id="data-room">
+        <div className="dr-inner">
+          <div className="dr-header">
+            <div className="dr-badge">🔒 Partner Data Room</div>
+            <h2 className="dr-title">Access the Full Dataset &amp; Partner Intelligence Files</h2>
+            <p className="dr-lead">The data room contains everything beyond this public report — raw scored records, jurisdiction sub-reports, and the partner routing guide. Access is by application only.</p>
+          </div>
+          <div className="dr-grid">
+            {DATA_ROOM_ITEMS.map((item) => (
+              <div className="dr-card" key={item.title}>
+                <div className="dr-card-icon">{item.icon}</div>
+                <div className="dr-card-title">{item.title}</div>
+                <div className="dr-card-desc">{item.desc}</div>
+              </div>
+            ))}
+          </div>
+          <div className="dr-cta">
+            <p className="dr-cta-text">Current FBS partners and qualified firms in immigration, CBI, real estate and tax structuring are prioritised. Reach out to discuss access and onboarding.</p>
+            <div className="dr-btns">
+              <a href="mailto:denis@fsummit.net?subject=Data Room Access Request" className="btn-green-cta">Request Data Room Access →</a>
+              <a href="mailto:denis@fsummit.net" className="btn-white-cta">Speak with Denis</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="divider" />
+
+      {/* ── 12 SUMMIT SERIES ── */}
+      <Sec id="series" num="12" badge="🚀 Execution Layer" shaded
         title="The Summit Series — Built Around Outcomes, Not Content"
         lead="Each edition is structured around one goal: maximizing partner outcomes in a specific region — residency pipelines, capital deployment, structuring, and relocation execution.">
         <div className="editions-grid">
@@ -1054,6 +1171,49 @@ footer p{font-size:13px;color:rgba(255,255,255,.35);}
 .footer-links a{font-size:13.5px;font-weight:600;color:rgba(255,255,255,.5);text-decoration:none;}
 .footer-links a:hover{color:var(--green);}
 
+/* EXECUTIVE NARRATIVE */
+.exec-narrative{max-width:780px;margin-bottom:32px;}
+.exec-narrative p{font-size:15.5px;color:var(--muted);line-height:1.75;margin-bottom:14px;}
+.exec-narrative p:last-child{margin-bottom:0;}
+
+/* METHODOLOGY */
+.method-table{background:#fff;border:1.5px solid var(--border);border-radius:18px;overflow:hidden;margin-bottom:16px;}
+.method-row{display:grid;grid-template-columns:220px 1fr;align-items:baseline;padding:15px 24px;border-bottom:1px solid var(--border);}
+.method-row:last-child{border-bottom:none;}
+.method-label{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.01em;}
+.method-value{font-size:14px;font-weight:600;color:var(--ink);line-height:1.45;}
+
+.scoring-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:16px;}
+.score-card{background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:16px 14px;}
+.score-label{font-size:13px;font-weight:800;color:var(--ink);margin-bottom:4px;line-height:1.3;}
+.score-weight{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted-2);margin-bottom:8px;}
+.score-desc{font-size:12.5px;color:var(--muted);line-height:1.45;}
+
+/* MARKET CONTEXT */
+.context-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;}
+.context-card{background:#fff;border:1.5px solid var(--border);border-radius:18px;padding:26px 24px;transition:transform .2s;}
+.context-card:hover{transform:translateY(-3px);}
+.context-icon{font-size:26px;margin-bottom:14px;}
+.context-title{font-size:16px;font-weight:800;color:var(--ink);margin-bottom:10px;}
+.context-desc{font-size:14px;color:var(--muted);line-height:1.65;}
+
+/* DATA ROOM */
+.dr-section{background:var(--ink);padding:80px 0;}
+.dr-inner{max-width:1100px;margin:0 auto;padding:0 28px;}
+.dr-header{text-align:center;margin-bottom:40px;}
+.dr-badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#86efac;margin-bottom:16px;}
+.dr-title{font-size:clamp(26px,3.8vw,38px);font-weight:900;letter-spacing:-.03em;color:#fff;margin-bottom:14px;line-height:1.05;}
+.dr-lead{font-size:16px;color:rgba(255,255,255,.5);line-height:1.65;max-width:600px;margin:0 auto;}
+.dr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:40px;}
+.dr-card{background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.08);border-radius:16px;padding:22px 20px;transition:background .2s,border-color .2s;}
+.dr-card:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);}
+.dr-card-icon{font-size:22px;margin-bottom:10px;}
+.dr-card-title{font-size:14px;font-weight:800;color:#fff;margin-bottom:6px;}
+.dr-card-desc{font-size:13px;color:rgba(255,255,255,.42);line-height:1.55;}
+.dr-cta{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;}
+.dr-cta-text{font-size:15px;color:rgba(255,255,255,.45);line-height:1.55;max-width:500px;}
+.dr-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+
 /* RESPONSIVE */
 @media(max-width:880px){
   .overview-highlights{grid-template-columns:1fr;}
@@ -1072,12 +1232,20 @@ footer p{font-size:13px;color:rgba(255,255,255,.35);}
   .jr-row{grid-template-columns:28px 28px 1fr 48px;gap:8px;}
   .jr-bar-wrap{display:none;}
   .jr-row .bar-row{margin-bottom:0;}
+  .scoring-grid{grid-template-columns:repeat(3,1fr);}
+  .dr-grid{grid-template-columns:1fr 1fr;}
 }
 @media(max-width:560px){
   .sec{padding:48px 0;}
   .hero{padding:48px 0 40px;}
   .hero-inner{padding:0 20px;}
   .sec-inner{padding:0 20px;}
+  .scoring-grid{grid-template-columns:1fr 1fr;}
+  .context-grid{grid-template-columns:1fr;}
+  .dr-grid{grid-template-columns:1fr;}
+  .dr-section{padding:56px 0;}
+  .dr-inner{padding:0 20px;}
+  .method-row{grid-template-columns:1fr;gap:4px;}
   .hero-badges{gap:7px;}
   .hero-badge{font-size:11.5px;padding:5px 11px;}
   .hero-cta{flex-direction:column;gap:10px;}
