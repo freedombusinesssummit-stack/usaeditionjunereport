@@ -39,10 +39,10 @@ const FINANCIAL_POWDER = [
 ];
 
 const LEAD_TIERS = [
-  { tier: "Hot", range: "Score 49+", pct: 16, note: "Trigger-ready — route to partners immediately" },
-  { tier: "Warm", range: "Score 36–48", pct: 29, note: "Engaged and actively budgeting" },
-  { tier: "Qualified", range: "Score 25–35", pct: 33, note: "Real intent, longer decision fuse" },
-  { tier: "Nurture", range: "Score <25", pct: 22, note: "Early-stage — feed the education engine" },
+  { tier: "Hot", range: "Score 49+", pct: 16, note: "Trigger-ready — route to partners immediately", bg: "#fff7ed", border: "#fed7aa", accent: "#ea580c" },
+  { tier: "Warm", range: "Score 36–48", pct: 29, note: "Engaged and actively budgeting", bg: "#fefce8", border: "#fde047", accent: "#b45309" },
+  { tier: "Qualified", range: "Score 25–35", pct: 33, note: "Real intent, longer decision fuse", bg: "#eff6ff", border: "#bfdbfe", accent: "#1d4ed8" },
+  { tier: "Nurture", range: "Score <25", pct: 22, note: "Early-stage — feed the education engine", bg: "#f9fafb", border: "#e5e7eb", accent: "#6b7280" },
 ];
 
 const PRIORITY_NEEDS = [
@@ -146,12 +146,23 @@ const SUMMITS = [
 const METHODOLOGY = [
   { label: "Event", value: "Freedom Business Summit 2026 — USA Edition" },
   { label: "Format", value: "Virtual · 2 days · June 28–29, 2026" },
-  { label: "Data type", value: "Post-event multi-question intent survey — not raw registrations" },
-  { label: "Sample size", value: "91 fully completed surveys" },
-  { label: "Scoring model", value: "0–73 point lead score across 5 weighted dimensions" },
-  { label: "Tier thresholds", value: "Hot ≥ 49 · Warm 36–48 · Qualified 25–35 · Nurture < 25" },
-  { label: "Score mean / median", value: "35 · 34" },
-  { label: "Compiled", value: "July 2026" },
+  { label: "Data sources", value: "FBS post-event intent survey + Global Mobility Score Index (GMSI) assessment — both completed as part of the same attendee funnel" },
+];
+
+const DEMOGRAPHICS = [
+  { flag: "🌍", label: "Non-US citizens", pct: "68.9%" },
+  { flag: "🇺🇸", label: "Physically inside the US", pct: "87%" },
+  { flag: "🏠", label: "Living as local resident", pct: "57.7%" },
+  { flag: "👨‍👩‍👧", label: "Planning to relocate with family", pct: "53.6%" },
+  { flag: "📋", label: "No second residency yet", pct: "40%" },
+  { flag: "🌐", label: "Already hold multiple passports", pct: "21.3%" },
+];
+
+const MOBILITY_STAGES = [
+  { range: "1–15", icon: "🔍", name: "Explorer", desc: "Curious and learning the fundamentals", color: "#f8fafc", border: "#cbd5e1" },
+  { range: "16–22", icon: "🚀", name: "Starter", desc: "Testing options, not yet optimized", color: "#fefce8", border: "#fde047" },
+  { range: "23–29", icon: "♟", name: "Strategist", desc: "Borderless operations, multiple residencies", color: "#f0fdf4", border: "#86efac" },
+  { range: "30+", icon: "🌐", name: "Global", desc: "Location diversified, future-ready", color: "#eff6ff", border: "#93c5fd" },
 ];
 
 const SCORING_DIMS = [
@@ -492,7 +503,27 @@ export default function FBSPartnerReport() {
       {/* ── 02 METHODOLOGY & SAMPLE ── */}
       <Sec id="methodology" num="02" badge="🔬 Methodology & Sample"
         title="How This Data Was Collected"
-        lead="Every data point in this report comes from a structured multi-question intent survey completed by attendees of the June 28–29 event. This is not registration data — it is self-reported intent, scored and tiered against a standardised model.">
+        lead="Data flows from two connected sources — FBS registration and the Global Mobility Score Index assessment — into a single scored and tiered dataset.">
+
+        {/* Funnel flow */}
+        <div className="funnel-flow">
+          <div className="ff-node">
+            <div className="ff-num">364</div>
+            <div className="ff-lbl">Total Registered Attendees</div>
+            <div className="ff-src">👥 Freedom Business Summit 2026</div>
+          </div>
+          <div className="ff-connector">
+            <div className="ff-conn-track" />
+            <div className="ff-conn-label">Post-event survey<br/>+ GMSI assessment</div>
+            <div className="ff-conn-arrow">→</div>
+          </div>
+          <div className="ff-node ff-node--final">
+            <div className="ff-num">91</div>
+            <div className="ff-lbl">Qualified & Scored Submissions</div>
+            <div className="ff-src">📊 Global Mobility Score Index</div>
+          </div>
+        </div>
+
         <div className="method-table">
           {METHODOLOGY.map((r) => (
             <div className="method-row" key={r.label}>
@@ -584,6 +615,32 @@ export default function FBSPartnerReport() {
         <Takeaway>
           <strong>74% are outbound and 43% have no second residency yet.</strong> Malta (42%), Portugal (38%) and Greece (32%) are the top three — making European partners the highest-priority partner category.
         </Takeaway>
+
+        {/* Demographics */}
+        <div className="panel-title" style={{marginTop:"32px",marginBottom:"16px"}}>👤 Demographics</div>
+        <div className="demo-grid">
+          <div className="demo-card">
+            <div className="demo-card-title">📋 Audience Demographics</div>
+            {DEMOGRAPHICS.map((d) => (
+              <div className="demo-row" key={d.label}>
+                <span className="demo-label">{d.flag} {d.label}</span>
+                <span className="demo-pct">{d.pct}</span>
+              </div>
+            ))}
+          </div>
+          <div className="demo-card">
+            <div className="demo-card-title">📈 Global Mobility Score Index — Stages</div>
+            <div className="ms-grid">
+              {MOBILITY_STAGES.map((s) => (
+                <div className="ms-card" key={s.name} style={{background:s.color,borderColor:s.border}}>
+                  <div className="ms-range">{s.range}</div>
+                  <div className="ms-name">{s.icon} {s.name}</div>
+                  <div className="ms-desc">{s.desc}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
       </Sec>
 
       <div className="divider" />
@@ -599,15 +656,6 @@ export default function FBSPartnerReport() {
               <div className="fin-pct">{f.pct}%</div>
               <div className="fin-lbl">{f.label}</div>
               <div className="fin-desc">{f.sub}</div>
-            </div>
-          ))}
-        </div>
-
-        <div className="fin-bottom-grid">
-          {FINANCIAL_POWDER.map((p) => (
-            <div key={p.pct} className="powder-card">
-              <div className="powder-num">{p.pct}</div>
-              <div className="powder-desc">{p.desc}</div>
             </div>
           ))}
         </div>
@@ -636,7 +684,7 @@ export default function FBSPartnerReport() {
         lead="Every submission carries a 0–73 lead score (mean 35, median 34). The distribution gives partners a clean priority rail — Hot to Nurture — with no guesswork.">
         <div className="tier-grid">
           {LEAD_TIERS.map((t) => (
-            <div className="tier-card" key={t.tier}>
+            <div className="tier-card" key={t.tier} style={{"--tc-bg":t.bg,"--tc-border":t.border,"--tc-accent":t.accent}}>
               <div className="tier-top">
                 <span className="tier-name">{t.tier}</span>
                 <span className="tier-range">{t.range}</span>
@@ -1067,13 +1115,27 @@ h2{font-size:clamp(26px,3.8vw,40px);font-weight:900;letter-spacing:-.03em;line-h
 
 /* LEAD TIERS */
 .tier-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px;}
-.tier-card{background:#fff;border:1.5px solid var(--border);border-radius:16px;padding:22px 20px;transition:transform .2s,border-color .2s;}
-.tier-card:hover{transform:translateY(-3px);border-color:#86efac;}
+.tier-card{background:var(--tc-bg,#fff);border:1.5px solid var(--tc-border,var(--border));border-radius:16px;padding:22px 20px;transition:transform .2s;}
+.tier-card:hover{transform:translateY(-3px);}
 .tier-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;}
-.tier-name{font-size:15px;font-weight:800;color:var(--ink);}
+.tier-name{font-size:15px;font-weight:800;color:var(--tc-accent,var(--ink));}
 .tier-range{font-size:11.5px;color:var(--muted);font-weight:600;}
-.tier-pct{font-size:36px;font-weight:900;letter-spacing:-.04em;color:var(--ink);line-height:1;margin-bottom:8px;}
+.tier-pct{font-size:36px;font-weight:900;letter-spacing:-.04em;color:var(--tc-accent,var(--ink));line-height:1;margin-bottom:8px;}
 .tier-note{font-size:13px;color:var(--muted);line-height:1.4;}
+
+/* DEMOGRAPHICS */
+.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;}
+.demo-card{background:#fff;border:1.5px solid var(--border);border-radius:18px;padding:22px 24px;}
+.demo-card-title{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;}
+.demo-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);}
+.demo-row:last-child{border-bottom:none;}
+.demo-label{font-size:13.5px;color:var(--ink);font-weight:500;}
+.demo-pct{font-size:15px;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums;margin-left:12px;flex-shrink:0;}
+.ms-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.ms-card{border:1.5px solid;border-radius:14px;padding:14px 16px;}
+.ms-range{font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:4px;}
+.ms-name{font-size:15px;font-weight:800;color:var(--ink);margin-bottom:5px;}
+.ms-desc{font-size:12.5px;color:var(--muted);line-height:1.4;}
 
 /* PIPELINE SPLIT */
 .pipeline-split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;}
@@ -1232,12 +1294,25 @@ footer p{font-size:13px;color:rgba(255,255,255,.35);}
 .es-desc{font-size:13.5px;color:var(--muted);line-height:1.6;margin-bottom:10px;}
 .es-note{font-size:12px;color:var(--muted-2);font-weight:600;border-top:1px solid var(--border);padding-top:10px;}
 
+/* FUNNEL FLOW */
+.funnel-flow{display:flex;align-items:center;background:#fff;border:1.5px solid var(--border);border-radius:18px;overflow:hidden;margin-bottom:20px;}
+.ff-node{flex:1;padding:28px 24px;text-align:center;}
+.ff-node--final{background:var(--bg-shaded);}
+.ff-num{font-size:clamp(40px,5vw,56px);font-weight:900;letter-spacing:-.04em;color:var(--ink);line-height:1;margin-bottom:8px;}
+.ff-node--final .ff-num{color:var(--green);}
+.ff-lbl{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:6px;}
+.ff-src{font-size:12px;color:var(--muted);font-weight:500;}
+.ff-connector{display:flex;flex-direction:column;align-items:center;padding:0 20px;gap:6px;flex-shrink:0;}
+.ff-conn-track{width:40px;height:2px;background:var(--border);}
+.ff-conn-label{font-size:10.5px;color:var(--muted-2);text-align:center;line-height:1.4;max-width:90px;}
+.ff-conn-arrow{font-size:20px;color:var(--muted-2);}
+
 /* METHODOLOGY */
 .method-table{background:#fff;border:1.5px solid var(--border);border-radius:18px;overflow:hidden;margin-bottom:16px;}
-.method-row{display:grid;grid-template-columns:220px 1fr;align-items:baseline;padding:15px 24px;border-bottom:1px solid var(--border);}
+.method-row{display:grid;grid-template-columns:160px 1fr;align-items:baseline;padding:16px 24px;border-bottom:1px solid var(--border);}
 .method-row:last-child{border-bottom:none;}
 .method-label{font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.01em;}
-.method-value{font-size:14px;font-weight:600;color:var(--ink);line-height:1.45;}
+.method-value{font-size:14px;font-weight:600;color:var(--ink);line-height:1.5;}
 
 .scoring-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:16px;}
 .score-card{background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:16px 14px;}
@@ -1300,6 +1375,13 @@ footer p{font-size:13px;color:rgba(255,255,255,.35);}
   .es-cards{grid-template-columns:1fr;}
   .es-card{border-right:none;border-bottom:1px solid var(--border);}
   .es-card--right{border-bottom:none;}
+  .demo-grid{grid-template-columns:1fr;}
+  .funnel-flow{flex-direction:column;}
+  .ff-connector{flex-direction:row;padding:12px 0;gap:10px;}
+  .ff-conn-track{width:2px;height:0;display:none;}
+  .ff-conn-arrow{font-size:16px;transform:rotate(90deg);}
+  .ff-node{padding:20px 16px;border-bottom:1px solid var(--border);}
+  .ff-node--final{border-bottom:none;}
   .scoring-grid{grid-template-columns:1fr 1fr;}
   .context-grid{grid-template-columns:1fr;}
   .dr-grid{grid-template-columns:1fr;}
