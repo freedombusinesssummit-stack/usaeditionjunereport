@@ -138,9 +138,9 @@ const KEY_FINDINGS = [
 ];
 
 const SUMMITS = [
-  { when: "28–29 Jun 2026", title: "🇺🇸 USA Edition", desc: "This report. Outbound structuring, EB-5 flows, cross-border diversification." },
-  { when: "Sep 2026", title: "🏝 Caribbean Edition", desc: "Citizenship-by-investment, E-2 treaty routes, fast-track second passports." },
-  { when: "Q1 2027", title: "🇪🇺 Europe Edition", desc: "Golden visas, Malta / Portugal / Greece, jurisdictional arbitrage." },
+  { when: "28–29 Jun 2026", title: "🇺🇸 EB-5 Invest in USA Edition", desc: "This report. EB-5 investment immigration, outbound structuring, cross-border diversification." },
+  { when: "August 2026", title: "🇲🇹 Malta Edition", desc: "Malta residency & citizenship, EU golden visa programs, European jurisdictional structuring." },
+  { when: "October 2026", title: "🇺🇸 USA Inbound & Outbound Edition", desc: "Dual-track format: US market entry (EB-5/E-2) for global founders + US outbound mobility for Americans going global." },
 ];
 
 const METHODOLOGY = [
@@ -159,18 +159,18 @@ const DEMOGRAPHICS = [
 ];
 
 const MOBILITY_STAGES = [
-  { range: "1–15", icon: "🔍", name: "Explorer", desc: "Curious and learning the fundamentals", color: "#f8fafc", border: "#cbd5e1" },
-  { range: "16–22", icon: "🚀", name: "Starter", desc: "Testing options, not yet optimized", color: "#fefce8", border: "#fde047" },
-  { range: "23–29", icon: "♟", name: "Strategist", desc: "Borderless operations, multiple residencies", color: "#f0fdf4", border: "#86efac" },
-  { range: "30+", icon: "🌐", name: "Global", desc: "Location diversified, future-ready", color: "#eff6ff", border: "#93c5fd" },
+  { range: "1–15", icon: "🔍", name: "Explorer", desc: "Curious and learning the fundamentals", bandColor: "#d1d5db" },
+  { range: "16–22", icon: "🚀", name: "Starter", desc: "Testing options, not yet optimized", bandColor: "#fde047" },
+  { range: "23–29", icon: "♟", name: "Strategist", desc: "Borderless operations, multiple residencies", bandColor: "#86efac" },
+  { range: "30+", icon: "🌐", name: "Global", desc: "Location diversified, future-ready", bandColor: "#22c55e" },
 ];
 
 const SCORING_DIMS = [
-  { label: "Timeline urgency", weight: "High weight", desc: "Time to move: immediate through 12+ months out" },
-  { label: "Financial readiness", weight: "High weight", desc: "Capital stage: fully allocated through early planning" },
-  { label: "Jurisdiction specificity", weight: "Medium weight", desc: "Named 1+ specific program vs. general interest only" },
-  { label: "Engagement intent", weight: "Medium weight", desc: "Post-summit commitment: playbook, sessions, partner intro" },
-  { label: "Profile match", weight: "Standard weight", desc: "Role and income relative to minimum program thresholds" },
+  { label: "Timeline urgency", weight: "High weight", desc: "Time to move: immediate through 12+ months out", bg: "#fff7ed", border: "#fed7aa", accent: "#ea580c" },
+  { label: "Financial readiness", weight: "High weight", desc: "Capital stage: fully allocated through early planning", bg: "#fefce8", border: "#fde047", accent: "#b45309" },
+  { label: "Jurisdiction specificity", weight: "Medium weight", desc: "Named 1+ specific program vs. general interest only", bg: "#eff6ff", border: "#bfdbfe", accent: "#1d4ed8" },
+  { label: "Engagement intent", weight: "Medium weight", desc: "Post-summit commitment: playbook, sessions, partner intro", bg: "#f0fdf4", border: "#bbf7d0", accent: "#16a34a" },
+  { label: "Profile match", weight: "Standard weight", desc: "Role and income relative to minimum program thresholds", bg: "#f9fafb", border: "#e5e7eb", accent: "#6b7280" },
 ];
 
 const MARKET_CONTEXT = [
@@ -268,6 +268,23 @@ function IntentBar({ rank, flag, label, pct, max }) {
       <div className="ibar-track">
         <div className="ibar-fill" style={{ width: seen ? `${widthPct}%` : "0%", transition: "width 1.1s cubic-bezier(.4,0,.2,1)" }} />
       </div>
+    </div>
+  );
+}
+
+function SBar({ value, emoji, label, sub, dark }) {
+  const [ref, seen] = useInView(0.2);
+  return (
+    <div className={"sbar" + (dark ? " sbar--dark" : "")} ref={ref}>
+      <div className="sbar-top">
+        <span className="sbar-emoji">{emoji}</span>
+        <span className="sbar-label">{label}</span>
+        <span className="sbar-num"><CountUp value={value} suffix="%" /></span>
+      </div>
+      <div className="sbar-track">
+        <div className="sbar-fill" style={{ width: seen ? `${value}%` : "0%", transition: "width 1.1s cubic-bezier(.4,0,.2,1)" }} />
+      </div>
+      {sub && <div className="sbar-sub">{sub}</div>}
     </div>
   );
 }
@@ -405,7 +422,7 @@ export default function FBSPartnerReport() {
 
       {/* ── 01 EXECUTIVE SUMMARY ── */}
       <Sec id="summary" num="01" badge="📋 Executive Summary" shaded
-        title="91 Submissions. One Clear Picture."
+        title="Big Picture"
         lead="Pre-qualified, scored, and tiered. Every data point in this report comes from a structured intent survey completed at the June 2026 event — not a raw registration list.">
         <div className="exec-visual">
           {/* Profile chips */}
@@ -461,37 +478,13 @@ export default function FBSPartnerReport() {
             </div>
           </div>
         </div>
-        <div className="snapshot-grid">
-          <div className="snap-card snap-card--dark">
-            <div className="snap-num"><CountUp value={82} suffix="%" /></div>
-            <div className="snap-lbl">🤝 End-clients actively seeking trusted providers</div>
-            <div className="snap-sub">Only 18% are supply-side. That ratio is the FBS Intelligence value proposition.</div>
-          </div>
-          <div className="snap-card">
-            <div className="snap-num"><CountUp value={87} suffix="%" /></div>
-            <div className="snap-lbl">📚 Pre-committed to post-summit playbooks</div>
-            <div className="snap-sub">Strongest single consensus in the dataset.</div>
-          </div>
-          <div className="snap-card">
-            <div className="snap-num"><CountUp value={55} suffix="%" /></div>
-            <div className="snap-lbl">👑 Founders, owners & C-suite</div>
-            <div className="snap-sub">Direct buying authority — no procurement committee.</div>
-          </div>
-          <div className="snap-card">
-            <div className="snap-num"><CountUp value={74} suffix="%" /></div>
-            <div className="snap-lbl">🌍 Outbound / global mobility focus</div>
-            <div className="snap-sub">26% are inbound to the US via EB-5 / E-2.</div>
-          </div>
-          <div className="snap-card">
-            <div className="snap-num"><CountUp value={34} suffix="%" /></div>
-            <div className="snap-lbl">⚡ Near-term or move-ready (3–9 months)</div>
-            <div className="snap-sub">Ready for immediate partner hand-off.</div>
-          </div>
-          <div className="snap-card">
-            <div className="snap-num"><CountUp value={58} suffix="%" /></div>
-            <div className="snap-lbl">✈️ Top demand: second residency or citizenship</div>
-            <div className="snap-sub">51% also want borderless-business help — the key combination.</div>
-          </div>
+        <div className="snap-bars">
+          <SBar value={82} emoji="🤝" label="End-clients actively seeking trusted providers" sub="Only 18% are supply-side — that ratio defines the FBS value proposition" dark />
+          <SBar value={87} emoji="📚" label="Pre-committed to post-summit playbooks" sub="Strongest single consensus in the dataset" />
+          <SBar value={55} emoji="👑" label="Founders, owners & C-suite" sub="Direct buying authority — no procurement committee" />
+          <SBar value={74} emoji="🌍" label="Outbound / global mobility focus" sub="26% are inbound to the US via EB-5 / E-2" />
+          <SBar value={34} emoji="⚡" label="Near-term or move-ready (3–9 months)" sub="Ready for immediate partner hand-off" />
+          <SBar value={58} emoji="✈️" label="Top demand: second residency or citizenship" sub="51% also want borderless-business help — the key combination" />
         </div>
         <Takeaway>
           This is a pre-qualified, scored cohort — not raw registrations. <strong>82% are demand-side clients seeking service providers.</strong> Partners enter a curated pipeline, not a cold list.
@@ -535,7 +528,7 @@ export default function FBSPartnerReport() {
         <div className="panel-title" style={{marginTop:"28px",marginBottom:"16px"}}>🧮 Lead Scoring — Five Weighted Dimensions (0–73 Total)</div>
         <div className="scoring-grid">
           {SCORING_DIMS.map((d) => (
-            <div className="score-card" key={d.label}>
+            <div className="score-card" key={d.label} style={{"--sc-bg": d.bg, "--sc-border": d.border, "--sc-accent": d.accent}}>
               <div className="score-label">{d.label}</div>
               <div className="score-weight">{d.weight}</div>
               <div className="score-desc">{d.desc}</div>
@@ -630,12 +623,14 @@ export default function FBSPartnerReport() {
           </div>
           <div className="demo-card">
             <div className="demo-card-title">📈 Global Mobility Score Index — Stages</div>
-            <div className="ms-grid">
+            <div className="gmsi-scale">
               {MOBILITY_STAGES.map((s) => (
-                <div className="ms-card" key={s.name} style={{background:s.color,borderColor:s.border}}>
-                  <div className="ms-range">{s.range}</div>
-                  <div className="ms-name">{s.icon} {s.name}</div>
-                  <div className="ms-desc">{s.desc}</div>
+                <div className="gmsi-stage" key={s.name}>
+                  <div className="gmsi-stage-icon">{s.icon}</div>
+                  <div className="gmsi-band" style={{background: s.bandColor}} />
+                  <div className="gmsi-name">{s.name}</div>
+                  <div className="gmsi-range">Score {s.range}</div>
+                  <div className="gmsi-desc">{s.desc}</div>
                 </div>
               ))}
             </div>
@@ -870,35 +865,6 @@ export default function FBSPartnerReport() {
 
       <div className="divider" />
 
-      {/* ── DATA ROOM / CONTACT CTA ── */}
-      <section className="dr-section" id="data-room">
-        <div className="dr-inner">
-          <div className="dr-header">
-            <div className="dr-badge">🔒 Partner Data Room</div>
-            <h2 className="dr-title">Access the Full Dataset &amp; Partner Intelligence Files</h2>
-            <p className="dr-lead">The data room contains everything beyond this public report — raw scored records, jurisdiction sub-reports, and the partner routing guide. Access is by application only.</p>
-          </div>
-          <div className="dr-grid">
-            {DATA_ROOM_ITEMS.map((item) => (
-              <div className="dr-card" key={item.title}>
-                <div className="dr-card-icon">{item.icon}</div>
-                <div className="dr-card-title">{item.title}</div>
-                <div className="dr-card-desc">{item.desc}</div>
-              </div>
-            ))}
-          </div>
-          <div className="dr-cta">
-            <p className="dr-cta-text">Current FBS partners and qualified firms in immigration, CBI, real estate and tax structuring are prioritised. Reach out to discuss access and onboarding.</p>
-            <div className="dr-btns">
-              <a href="mailto:denis@fsummit.net?subject=Data Room Access Request" className="btn-green-cta">Request Data Room Access →</a>
-              <a href="mailto:denis@fsummit.net" className="btn-white-cta">Speak with Denis</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <div className="divider" />
-
       {/* ── 12 SUMMIT SERIES ── */}
       <Sec id="series" num="12" badge="🚀 Execution Layer" shaded
         title="The Summit Series — Built Around Outcomes, Not Content"
@@ -1044,17 +1010,23 @@ h2{font-size:clamp(26px,3.8vw,40px);font-weight:900;letter-spacing:-.03em;line-h
 .panel-title{font-size:12.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);}
 .divider{height:1px;background:var(--border);}
 
-/* SNAPSHOT GRID */
-.snapshot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px;}
-.snap-card{background:#fff;border:1.5px solid var(--border);border-radius:18px;padding:26px 24px;transition:transform .2s,box-shadow .2s,border-color .2s;}
-.snap-card:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.06);border-color:#86efac;}
-.snap-card--dark{background:var(--ink-2);border-color:var(--ink-2);}
-.snap-num{font-size:clamp(36px,5vw,50px);font-weight:900;letter-spacing:-.04em;line-height:1;color:var(--ink);margin-bottom:10px;}
-.snap-card--dark .snap-num{color:var(--green);}
-.snap-lbl{font-size:14px;font-weight:700;color:var(--ink);line-height:1.35;margin-bottom:6px;}
-.snap-card--dark .snap-lbl{color:#fff;}
-.snap-sub{font-size:13px;color:var(--muted);line-height:1.4;}
-.snap-card--dark .snap-sub{color:rgba(255,255,255,.55);}
+/* SNAP BARS */
+.snap-bars{background:#fff;border:1.5px solid var(--border);border-radius:18px;overflow:hidden;margin-bottom:20px;}
+.sbar{padding:18px 24px;border-bottom:1px solid var(--border);}
+.sbar:last-child{border-bottom:none;}
+.sbar--dark{background:var(--ink-2);}
+.sbar-top{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+.sbar-emoji{font-size:20px;flex-shrink:0;}
+.sbar-label{flex:1;font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.35;}
+.sbar--dark .sbar-label{color:#fff;}
+.sbar-num{font-size:28px;font-weight:900;letter-spacing:-.04em;color:var(--ink);flex-shrink:0;font-variant-numeric:tabular-nums;}
+.sbar--dark .sbar-num{color:var(--green);}
+.sbar-track{height:8px;background:#e5e7eb;border-radius:999px;overflow:hidden;}
+.sbar--dark .sbar-track{background:rgba(255,255,255,.12);}
+.sbar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#374151,var(--ink));}
+.sbar--dark .sbar-fill{background:linear-gradient(90deg,var(--green-dark),var(--green));}
+.sbar-sub{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.4;}
+.sbar--dark .sbar-sub{color:rgba(255,255,255,.42);}
 
 /* OVERVIEW SECTION */
 .overview-banner{display:flex;align-items:center;background:#fff;border:1.5px solid var(--border);border-radius:18px;padding:32px;margin-bottom:20px;flex-wrap:wrap;gap:0;}
@@ -1315,10 +1287,20 @@ footer p{font-size:13px;color:rgba(255,255,255,.35);}
 .method-value{font-size:14px;font-weight:600;color:var(--ink);line-height:1.5;}
 
 .scoring-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:16px;}
-.score-card{background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:16px 14px;}
+.score-card{background:var(--sc-bg,#fff);border:1.5px solid var(--sc-border,var(--border));border-radius:14px;padding:16px 14px;}
 .score-label{font-size:13px;font-weight:800;color:var(--ink);margin-bottom:4px;line-height:1.3;}
-.score-weight{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted-2);margin-bottom:8px;}
+.score-weight{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--sc-accent,var(--muted-2));margin-bottom:8px;}
 .score-desc{font-size:12.5px;color:var(--muted);line-height:1.45;}
+
+/* GMSI SCALE */
+.gmsi-scale{display:flex;border:1.5px solid var(--border);border-radius:14px;overflow:hidden;margin-top:4px;}
+.gmsi-stage{flex:1;padding:16px 14px;border-right:1px solid var(--border);background:#fff;}
+.gmsi-stage:last-child{border-right:none;}
+.gmsi-stage-icon{font-size:22px;display:block;margin-bottom:8px;}
+.gmsi-band{height:4px;border-radius:2px;margin-bottom:10px;}
+.gmsi-name{font-size:13px;font-weight:800;color:var(--ink);margin-bottom:3px;}
+.gmsi-range{font-size:11px;font-weight:700;letter-spacing:.07em;color:var(--muted-2);margin-bottom:7px;}
+.gmsi-desc{font-size:11.5px;color:var(--muted);line-height:1.45;}
 
 /* MARKET CONTEXT */
 .context-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;}
@@ -1352,7 +1334,7 @@ footer p{font-size:13px;color:rgba(255,255,255,.35);}
   .ob-div{display:none;}
   .ob-item{padding:16px 8px;border-bottom:1px solid var(--border);}
   .ob-item:nth-child(n+4){border-bottom:none;}
-  .snapshot-grid,.fin-top-grid,.fin-bottom-grid{grid-template-columns:1fr 1fr;}
+  .fin-top-grid,.fin-bottom-grid{grid-template-columns:1fr 1fr;}
   .dir-cards,.juris-grid,.pipeline-split{grid-template-columns:1fr;}
   .tier-grid,.strat-grid{grid-template-columns:1fr 1fr;}
   .roles-grid{grid-template-columns:1fr 1fr;}
@@ -1395,7 +1377,10 @@ footer p{font-size:13px;color:rgba(255,255,255,.35);}
   .overview-banner{grid-template-columns:1fr 1fr;padding:16px;}
   .ob-item:nth-child(n+4){border-bottom:1px solid var(--border);}
   .ob-item:nth-child(n+6){border-bottom:none;}
-  .snapshot-grid,.fin-top-grid,.fin-bottom-grid,.tier-grid,.strat-grid,.roles-grid{grid-template-columns:1fr;}
+  .fin-top-grid,.fin-bottom-grid,.tier-grid,.strat-grid,.roles-grid{grid-template-columns:1fr;}
+  .gmsi-scale{flex-direction:column;}
+  .gmsi-stage{border-right:none;border-bottom:1px solid var(--border);}
+  .gmsi-stage:last-child{border-bottom:none;}
   .intent-row{grid-template-columns:28px 50px 1fr;gap:10px;}
   .roles-banner{flex-direction:column;text-align:center;}
   .ibar-meta{grid-template-columns:24px 24px 1fr 44px;gap:8px;}
