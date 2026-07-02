@@ -27,9 +27,9 @@ const FINANCIAL_READINESS = [
 ];
 
 const INCOME_BRACKETS = [
-  { label: "$150K – $300K", pct: 84, sub: "Dominant income segment — budget-ready for residency, incorporation and tax structuring", dark: true },
-  { label: "$300K – $500K", pct: 10, sub: "Ultra-high income with appetite for European CBI programs and structured tax exits", dark: false },
-  { label: "$500K – $1M+", pct: 6, sub: "Prime targets for Malta ENI, Grenada CBI, and premium citizenship-by-investment programs", dark: false },
+  { label: "$150K – $300K", pct: 84, sub: "Dominant income segment — budget-ready for residency, incorporation and tax structuring", bg: "#fff7ed", border: "#fed7aa", accent: "#ea580c" },
+  { label: "$300K – $500K", pct: 10, sub: "Ultra-high income with appetite for European CBI programs and structured tax exits", bg: "#eff6ff", border: "#bfdbfe", accent: "#1d4ed8" },
+  { label: "$500K – $1M+", pct: 6, sub: "Prime targets for Malta ENI, Grenada CBI, and premium citizenship-by-investment programs", bg: "#f0fdf4", border: "#bbf7d0", accent: "#16a34a" },
 ];
 
 const FINANCIAL_POWDER = [
@@ -292,6 +292,28 @@ function SBar({ value, emoji, label, sub, dark }) {
   );
 }
 
+function ConsensusViz() {
+  const [ref, seen] = useInView(0.2);
+  return (
+    <div className="cv-wrap" ref={ref}>
+      <div className="cv-left">
+        <div className="cv-emoji">📚</div>
+        <div className="cv-label">Pre-committed to post-summit playbooks</div>
+        <div className="cv-num"><CountUp value={87} suffix="%" /></div>
+        <div className="cv-sub">The single strongest consensus signal in the entire dataset — a clear green light for the post-summit playbook and intelligence product.</div>
+      </div>
+      <div className="cv-grid">
+        {Array.from({length: 100}, (_, i) => (
+          <div key={i}
+            className={"cv-dot" + (seen && i < 87 ? " cv-dot--on" : "")}
+            style={seen && i < 87 ? {transitionDelay: `${i * 8}ms`} : undefined}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function IndCard({ flag, label, pct, tags, color, border }) {
   const [ref, seen] = useInView(0.15);
   return (
@@ -470,20 +492,20 @@ export default function FBSPartnerReport() {
                 <div className="es-pct">74%</div>
                 <div className="es-title">🌍 Outbound — Global Mobility</div>
                 <div className="es-desc">40% US citizens + 60% non-US nationals — all building second residencies and passports. Caribbean/Grenada leads at 44%, Malta 42%, Portugal & Greece at 39%. The American Plan-B is real.</div>
-                <div className="es-note">35 of 36 US respondents are going outbound</div>
+                <div className="es-note">97% of US attendees are going outbound</div>
               </div>
               <div className="es-card es-card--right">
                 <div className="es-pct es-pct--dim">26%</div>
                 <div className="es-title">🇺🇸 Inbound — US Entry</div>
                 <div className="es-desc">Almost entirely foreign nationals pursuing EB-5 or E-2 treaty investor visas. Requires a completely separate funnel, messaging, and dedicated partners.</div>
-                <div className="es-note">21 of 22 inbound respondents are non-US nationals</div>
+                <div className="es-note">95% are non-US nationals</div>
               </div>
             </div>
           </div>
         </div>
+        <ConsensusViz />
         <div className="snap-bars">
           <SBar value={82} emoji="🤝" label="End-clients actively seeking trusted providers" sub="Only 18% are supply-side — that ratio defines the FBS value proposition" dark />
-          <SBar value={87} emoji="📚" label="Pre-committed to post-summit playbooks" sub="Strongest single consensus in the dataset" />
           <SBar value={55} emoji="👑" label="Founders, owners & C-suite" sub="Direct buying authority — no procurement committee" />
           <SBar value={74} emoji="🌍" label="Outbound / global mobility focus" sub="26% are inbound to the US via EB-5 / E-2" />
           <SBar value={34} emoji="⚡" label="Near-term or move-ready (3–9 months)" sub="Ready for immediate partner hand-off" />
@@ -509,8 +531,11 @@ export default function FBSPartnerReport() {
             <div className="ff-src">👥 Freedom Business Summit 2026</div>
           </div>
           <div className="ff-connector">
-            <div className="ff-conn-track" />
-            <div className="ff-conn-label">Post-event survey<br/>+ GMSI assessment</div>
+            <div className="ff-conn-steps">
+              <div className="ff-conn-step">📝 Post-event survey</div>
+              <div className="ff-conn-plus">+</div>
+              <div className="ff-conn-step">📊 GMSI assessment</div>
+            </div>
             <div className="ff-conn-arrow">→</div>
           </div>
           <div className="ff-node ff-node--final">
@@ -520,13 +545,22 @@ export default function FBSPartnerReport() {
           </div>
         </div>
 
-        <div className="method-table">
-          {METHODOLOGY.map((r) => (
-            <div className="method-row" key={r.label}>
-              <div className="method-label">{r.label}</div>
-              <div className="method-value">{r.value}</div>
-            </div>
-          ))}
+        <div className="mig">
+          <div className="mig-card">
+            <div className="mig-icon">🏆</div>
+            <div className="mig-key">Event</div>
+            <div className="mig-val">Freedom Business Summit 2026 — USA Edition</div>
+          </div>
+          <div className="mig-card">
+            <div className="mig-icon">📅</div>
+            <div className="mig-key">Format</div>
+            <div className="mig-val">Virtual · 2 days · June 28–29, 2026</div>
+          </div>
+          <div className="mig-card">
+            <div className="mig-icon">📊</div>
+            <div className="mig-key">Data Sources</div>
+            <div className="mig-val">FBS post-event intent survey + Global Mobility Score Index (GMSI) assessment — both completed as part of the same attendee funnel</div>
+          </div>
         </div>
         <div className="panel-title" style={{marginTop:"28px",marginBottom:"16px"}}>🧮 Lead Scoring — Five Weighted Dimensions (0–73 Total)</div>
         <div className="scoring-grid">
@@ -545,52 +579,12 @@ export default function FBSPartnerReport() {
 
       <div className="divider" />
 
-      {/* ── 03 STRATEGIC MARKET CONTEXT ── */}
-      <Sec id="context" num="03" badge="🌐 Strategic Market Context" shaded
-        title="Why This Audience Is Here and Why Partners Should Care"
-        lead="Global mobility demand is structural, not cyclical. Four macro forces are converging — and the FBS audience sits at the intersection of all of them.">
-        <div className="context-grid">
-          {MARKET_CONTEXT.map((c) => (
-            <div className="context-card" key={c.title}>
-              <div className="context-icon">{c.icon}</div>
-              <div className="context-title">{c.title}</div>
-              <div className="context-desc">{c.desc}</div>
-            </div>
-          ))}
-        </div>
-        <Takeaway>
-          <strong>The FBS audience is not "interested in mobility" — they are structuring a move.</strong> Partners who show up with a roadmap (not just a product pitch) will win the relationship before the competition arrives.
-        </Takeaway>
-      </Sec>
-
-      <div className="divider" />
+      {/* Section 03 Strategic Market Context — hidden */}
 
       {/* ── 04 AUDIENCE COMPOSITION ── */}
       <Sec id="audience" num="04" badge="👥 Audience Composition" shaded
         title="Who Is the Audience?"
         lead="High-income, action-oriented globalists. Tax efficiency and additional mobility options while scaling internationally.">
-
-        {/* Direction Split */}
-        <div className="dir-cards">
-          <div className="dir-card dir-card--main">
-            <div className="dir-pct">74%</div>
-            <div className="dir-title">🌍 Outbound / Global Mobility</div>
-            <div className="dir-desc">40% US citizens + 60% non-US nationals building second residencies and passports. Caribbean/Grenada leads at 44%, Malta 42%, Portugal & Greece at 39%. Two distinct sub-audiences within this block.</div>
-            <div className="dir-breakdown">
-              <div className="dir-row"><span>🇺🇸 US citizens going outbound</span><strong>35 of 36 (97%)</strong></div>
-              <div className="dir-row"><span>🌍 Non-US going outbound</span><strong>53% of non-US respondents</strong></div>
-            </div>
-          </div>
-          <div className="dir-card">
-            <div className="dir-pct c-muted">26%</div>
-            <div className="dir-title">🇺🇸 Inbound to the US</div>
-            <div className="dir-desc">Almost entirely foreign nationals pursuing EB-5 or E-2 treaty visas. Requires a separate funnel, separate messaging, and dedicated partners.</div>
-            <div className="dir-breakdown">
-              <div className="dir-row"><span>Non-US nationals seeking US entry</span><strong>21 of 22 respondents</strong></div>
-              <div className="dir-row"><span>Primary track</span><strong>EB-5 / E-2 Treaty Investor</strong></div>
-            </div>
-          </div>
-        </div>
 
         {/* Most Requested Jurisdictions */}
         <div className="panel-title" style={{marginTop:"32px",marginBottom:"16px"}}>🏳️ Most Requested Jurisdictions — Ranked by Demand</div>
@@ -661,10 +655,10 @@ export default function FBSPartnerReport() {
         <div className="panel-title" style={{marginTop:"28px",marginBottom:"16px"}}>💵 Income Breakdown</div>
         <div className="fin-top-grid">
           {INCOME_BRACKETS.map((f) => (
-            <div key={f.label} className={"fin-card" + (f.dark ? " fin-card--dark" : "")}>
-              <div className="fin-pct">{f.pct}%</div>
-              <div className="fin-lbl">{f.label}</div>
-              <div className="fin-desc">{f.sub}</div>
+            <div key={f.label} className="inc-card" style={{"--ic-bg":f.bg,"--ic-border":f.border,"--ic-accent":f.accent}}>
+              <div className="inc-pct">{f.pct}%</div>
+              <div className="inc-lbl">{f.label}</div>
+              <div className="inc-desc">{f.sub}</div>
             </div>
           ))}
         </div>
@@ -1331,6 +1325,36 @@ footer p{font-size:13px;color:rgba(255,255,255,.35);}
 .dr-cta-text{font-size:15px;color:rgba(255,255,255,.45);line-height:1.55;max-width:500px;}
 .dr-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
 
+/* CONSENSUS VIZ */
+.cv-wrap{display:flex;align-items:center;gap:36px;background:var(--ink-2);border-radius:20px;padding:28px 32px;margin-bottom:20px;}
+.cv-left{flex:1;min-width:0;}
+.cv-emoji{font-size:26px;margin-bottom:12px;}
+.cv-label{font-size:15px;font-weight:700;color:rgba(255,255,255,.8);line-height:1.4;margin-bottom:12px;}
+.cv-num{font-size:clamp(52px,7vw,68px);font-weight:900;letter-spacing:-.04em;color:var(--green);line-height:1;}
+.cv-sub{font-size:12.5px;color:rgba(255,255,255,.42);margin-top:10px;line-height:1.45;}
+.cv-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;flex-shrink:0;width:230px;}
+.cv-dot{aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.1);transition:background .25s ease;}
+.cv-dot--on{background:var(--green);}
+
+/* INCOME CARDS */
+.inc-card{background:var(--ic-bg,#fff);border:1.5px solid var(--ic-border,var(--border));border-radius:18px;padding:28px 24px;transition:transform .2s;}
+.inc-card:hover{transform:translateY(-3px);}
+.inc-pct{font-size:clamp(40px,6vw,58px);font-weight:900;letter-spacing:-.04em;line-height:1;color:var(--ic-accent,var(--ink));margin-bottom:10px;}
+.inc-lbl{font-size:16px;font-weight:800;color:var(--ink);margin-bottom:8px;}
+.inc-desc{font-size:13.5px;color:var(--muted);line-height:1.5;}
+
+/* METHOD INFO GRID */
+.mig{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px;}
+.mig-card{background:#fff;border:1.5px solid var(--border);border-radius:16px;padding:22px 20px;}
+.mig-icon{font-size:22px;margin-bottom:10px;}
+.mig-key{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);margin-bottom:6px;}
+.mig-val{font-size:14px;font-weight:600;color:var(--ink);line-height:1.5;}
+
+/* FUNNEL CONNECTOR REDESIGN */
+.ff-conn-steps{display:flex;flex-direction:column;gap:6px;align-items:center;margin-bottom:8px;}
+.ff-conn-step{font-size:12px;font-weight:600;color:var(--ink);background:var(--bg-shaded);border:1px solid var(--border);border-radius:999px;padding:5px 13px;white-space:nowrap;}
+.ff-conn-plus{font-size:12px;font-weight:800;color:var(--muted-2);}
+
 /* RESPONSIVE */
 @media(max-width:880px){
   .overview-highlights{grid-template-columns:1fr;}
@@ -1392,6 +1416,10 @@ footer p{font-size:13px;color:rgba(255,255,255,.35);}
   .jr-row{grid-template-columns:24px 24px 1fr 42px;gap:8px;}
   .pipeline-split{grid-template-columns:1fr;}
   .hero-stats{grid-template-columns:1fr 1fr;gap:20px 12px;}
+  .cv-wrap{flex-direction:column;gap:20px;padding:22px 20px;}
+  .cv-grid{width:100%;max-width:280px;margin:0 auto;}
+  .cv-num{font-size:52px;}
+  .mig{grid-template-columns:1fr;}
   .nav-inner{padding:0 16px;height:52px;}
   .nav-logo{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(100% - 148px);}
   .btn-nav{font-size:12px;padding:5px 12px;}
