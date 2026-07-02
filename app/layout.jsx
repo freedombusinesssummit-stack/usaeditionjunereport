@@ -1,3 +1,8 @@
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+};
+
 export const metadata = {
   title: "FBS 2026 — USA Edition · Partner Report (June)",
   description:
