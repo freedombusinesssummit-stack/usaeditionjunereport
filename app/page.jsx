@@ -396,9 +396,59 @@ export default function FBSPartnerReport() {
       <Sec id="summary" num="01" badge="📋 Executive Summary" shaded
         title="91 Submissions. One Clear Picture."
         lead="Pre-qualified, scored, and tiered. Every data point in this report comes from a structured intent survey completed at the June 2026 event — not a raw registration list.">
-        <div className="exec-narrative">
-          <p>The Freedom Business Summit 2026 USA Edition attracted a highly specific audience: founders, owners and C-suite professionals actively planning a global mobility move. The dominant profile is a US-based operator, earning <span className="hl-num">$150K–$300K</span>, <span className="hl-num">9–12 months</span> from action, and pulled in by one promise — a second residency or passport paired with offshore business structure.</p>
-          <p><span className="hl-num">74%</span> are outbound, headed to Europe (Malta, Portugal, Greece) or the Caribbean. <span className="hl-num">26%</span> are inbound: foreign nationals pursuing EB-5 or E-2 treaty investor visas. These two segments are fundamentally different audiences and must not be mixed in the same campaign or partner conversation.</p>
+        <div className="exec-visual">
+          {/* Profile chips */}
+          <div className="ep-row">
+            <div className="ep-chip">
+              <span className="ep-emoji">👑</span>
+              <div className="ep-body">
+                <span className="ep-stat">55%</span>
+                <span className="ep-lbl">Founders, owners & C-suite</span>
+              </div>
+            </div>
+            <div className="ep-chip">
+              <span className="ep-emoji">💵</span>
+              <div className="ep-body">
+                <span className="ep-stat">$150K–$300K</span>
+                <span className="ep-lbl">Dominant income bracket</span>
+              </div>
+            </div>
+            <div className="ep-chip">
+              <span className="ep-emoji">⏱</span>
+              <div className="ep-body">
+                <span className="ep-stat">9–12 months</span>
+                <span className="ep-lbl">Median time to action</span>
+              </div>
+            </div>
+            <div className="ep-chip">
+              <span className="ep-emoji">✈️</span>
+              <div className="ep-body">
+                <span className="ep-stat">2nd residency</span>
+                <span className="ep-lbl">Top stated priority — 58%</span>
+              </div>
+            </div>
+          </div>
+          {/* Direction split */}
+          <div className="exec-split">
+            <div className="es-bar">
+              <div className="es-seg es-seg--out" style={{width:"74%"}} />
+              <div className="es-seg es-seg--in" style={{width:"26%"}} />
+            </div>
+            <div className="es-cards">
+              <div className="es-card">
+                <div className="es-pct">74%</div>
+                <div className="es-title">🌍 Outbound — Global Mobility</div>
+                <div className="es-desc">US citizens and non-US nationals building second residencies, offshore structures, and exit optionality. Europe (Malta, Portugal, Greece) is the dominant destination cluster.</div>
+                <div className="es-note">97% of US respondents are going outbound</div>
+              </div>
+              <div className="es-card es-card--right">
+                <div className="es-pct es-pct--dim">26%</div>
+                <div className="es-title">🇺🇸 Inbound — US Entry</div>
+                <div className="es-desc">Almost entirely foreign nationals pursuing EB-5 or E-2 treaty investor visas. Requires a completely separate funnel, messaging, and dedicated partners.</div>
+                <div className="es-note">21 of 22 inbound respondents are non-US nationals</div>
+              </div>
+            </div>
+          </div>
         </div>
         <div className="snapshot-grid">
           <div className="snap-card snap-card--dark">
@@ -1160,11 +1210,27 @@ footer p{font-size:13px;color:rgba(255,255,255,.35);}
 .footer-links a{font-size:13.5px;font-weight:600;color:rgba(255,255,255,.5);text-decoration:none;}
 .footer-links a:hover{color:var(--green);}
 
-/* EXECUTIVE NARRATIVE */
-.exec-narrative{max-width:780px;margin-bottom:32px;}
-.exec-narrative p{font-size:15.5px;color:var(--muted);line-height:1.75;margin-bottom:14px;}
-.exec-narrative p:last-child{margin-bottom:0;}
-.hl-num{font-weight:800;color:var(--ink);background:#f1f5f9;border:1px solid #e2e8f0;border-radius:5px;padding:1px 7px;white-space:nowrap;font-size:.97em;}
+/* EXECUTIVE VISUAL */
+.exec-visual{margin-bottom:32px;}
+.ep-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px;}
+.ep-chip{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:16px 18px;}
+.ep-emoji{font-size:22px;flex-shrink:0;}
+.ep-body{display:flex;flex-direction:column;gap:3px;}
+.ep-stat{font-size:15px;font-weight:900;color:var(--ink);letter-spacing:-.02em;line-height:1.2;}
+.ep-lbl{font-size:12px;color:var(--muted);font-weight:500;line-height:1.3;}
+.exec-split{background:#fff;border:1.5px solid var(--border);border-radius:18px;overflow:hidden;}
+.es-bar{display:flex;height:8px;}
+.es-seg{height:100%;}
+.es-seg--out{background:var(--ink);}
+.es-seg--in{background:#d1d5db;}
+.es-cards{display:grid;grid-template-columns:1fr 1fr;}
+.es-card{padding:24px 26px;border-right:1px solid var(--border);}
+.es-card--right{border-right:none;}
+.es-pct{font-size:clamp(36px,5vw,52px);font-weight:900;letter-spacing:-.04em;line-height:1;color:var(--ink);margin-bottom:8px;}
+.es-pct--dim{color:var(--muted);}
+.es-title{font-size:15px;font-weight:800;color:var(--ink);margin-bottom:8px;}
+.es-desc{font-size:13.5px;color:var(--muted);line-height:1.6;margin-bottom:10px;}
+.es-note{font-size:12px;color:var(--muted-2);font-weight:600;border-top:1px solid var(--border);padding-top:10px;}
 
 /* METHODOLOGY */
 .method-table{background:#fff;border:1.5px solid var(--border);border-radius:18px;overflow:hidden;margin-bottom:16px;}
@@ -1230,6 +1296,10 @@ footer p{font-size:13px;color:rgba(255,255,255,.35);}
   .hero{padding:48px 0 40px;}
   .hero-inner{padding:0 20px;}
   .sec-inner{padding:0 20px;}
+  .ep-row{grid-template-columns:1fr 1fr;}
+  .es-cards{grid-template-columns:1fr;}
+  .es-card{border-right:none;border-bottom:1px solid var(--border);}
+  .es-card--right{border-bottom:none;}
   .scoring-grid{grid-template-columns:1fr 1fr;}
   .context-grid{grid-template-columns:1fr;}
   .dr-grid{grid-template-columns:1fr;}
