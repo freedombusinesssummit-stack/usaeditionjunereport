@@ -12,10 +12,10 @@ const HERO_STATS = [
 ];
 
 const JURISDICTION_INTEREST = [
+  { flag: "🏝", label: "Caribbean / Grenada — Citizenship", pct: 44 },
   { flag: "🇲🇹", label: "Malta — Residency & Citizenship", pct: 42 },
-  { flag: "🇵🇹", label: "Portugal — Golden Visa", pct: 38 },
-  { flag: "🇬🇷", label: "Greece — Real Estate & Residency", pct: 32 },
-  { flag: "🏝", label: "Caribbean / Grenada — Citizenship", pct: 31 },
+  { flag: "🇵🇹", label: "Portugal — Golden Visa", pct: 39 },
+  { flag: "🇬🇷", label: "Greece — Real Estate & Residency", pct: 39 },
   { flag: "🇺🇸", label: "US Green Card (EB-5)", pct: 24 },
   { flag: "🇦🇪", label: "Dubai / UAE — Residency", pct: 22 },
 ];
@@ -64,24 +64,24 @@ const TIMELINE = [
 
 const DEEP_DIVES = [
   {
+    flag: "🏝", name: "Caribbean / Grenada", n: "44%", split: "US-dominant — passport hedge",
+    outbound: "97% outbound (US holders)", ready: "36% near-term ready",
+    play: "#1 jurisdiction at 44%. American Plan-B crowd — speed-to-passport (3–6 months) plus E-2 treaty route back into the US. Lead with dual-purpose positioning.",
+  },
+  {
     flag: "🇲🇹", name: "Malta", n: "42%", split: "15 US · 23 non-US",
     outbound: "82% outbound", ready: "37% near-term ready",
     play: "Premium European track. More citizenship-serious than Portugal's real-estate browsers. Route the move-ready subset to partners immediately.",
   },
   {
-    flag: "🇵🇹", name: "Portugal", n: "38%", split: "14 US · 21 non-US",
+    flag: "🇵🇹", name: "Portugal", n: "39%", split: "14 US · 21 non-US",
     outbound: "83% outbound", ready: "29% near-term ready",
     play: "The broad-appeal anchor. Widest top-of-funnel pull with longest decision fuse. Pair with real-estate ROI content.",
   },
   {
-    flag: "🏝", name: "Caribbean / Grenada", n: "31%", split: "16 US · 12 non-US",
-    outbound: "89% outbound", ready: "36% near-term ready",
-    play: "The American passport-hedge — most US-skewed segment. Lead with speed-to-passport and the E-2 treaty route into the US.",
-  },
-  {
-    flag: "🇺🇸", name: "US Residency (EB-5 / E-2)", n: "24%", split: "1 US · 21 non-US",
-    outbound: "Inbound — 18 of 22", ready: "36% near-term ready",
-    play: "The inbound engine — almost entirely foreign nationals. Requires a separate funnel, separate copy, and dedicated partners.",
+    flag: "🇺🇸", name: "US Residency (EB-5 / E-2)", n: "24%", split: "21 of 22 non-US nationals",
+    outbound: "82% inbound-focused", ready: "4 ready in 3–6 months",
+    play: "Near-entirely foreign inbound engine. ⏰ I-526 deadline Sep 30, 2026 — 4 respondents move-ready now. Separate funnel, separate copy, EB-5 specialists only.",
   },
 ];
 
@@ -129,7 +129,7 @@ const INDUSTRIES = [
 ];
 
 const KEY_FINDINGS = [
-  { n: "01", lead: "Lead with Europe — segment by mobility direction.", body: "Malta / Portugal / Greece are the gravity. 35 Americans are going out; 23 foreigners are coming in. That split is the line every campaign branches on." },
+  { n: "01", lead: "Two audiences, one stage — two separate playbooks.", body: "40% of Americans quietly building a Plan-B abroad (Caribbean leads at 44%, then Malta, Portugal, Greece), and a near-entirely foreign 24% racing into the US via EB-5 before Sep 2026. Do not blend the messaging." },
   { n: "02", lead: "Sell a roadmap, not a close.", body: "66% are 9 to 12 months out and budgeting. Nurture wins at volume; reserve a hot tier of ~31 respondents for immediate partner hand-off." },
   { n: "03", lead: "Pair passport with business structure.", body: "58% want residency. 51% want borderless-business help. The winning hook does both in one sentence." },
   { n: "04", lead: "Teach the cost before the pitch.", body: "Only 13% are capital-ready. This audience needs 'what does it actually cost' content before any partner offer lands." },
@@ -150,12 +150,15 @@ const METHODOLOGY = [
 ];
 
 const DEMOGRAPHICS = [
-  { flag: "🌍", label: "Non-US citizens", pct: "68.9%" },
-  { flag: "🇺🇸", label: "Physically inside the US", pct: "87%" },
-  { flag: "🏠", label: "Living as local resident", pct: "57.7%" },
-  { flag: "👨‍👩‍👧", label: "Planning to relocate with family", pct: "53.6%" },
-  { flag: "📋", label: "No second residency yet", pct: "40%" },
-  { flag: "🌐", label: "Already hold multiple passports", pct: "21.3%" },
+  { flag: "🌍", label: "Non-US citizens", pct: "60%" },
+  { flag: "🇺🇸", label: "US citizens", pct: "40%" },
+  { flag: "🏠", label: "Non-US: living as local resident", pct: "60%" },
+  { flag: "🇺🇸", label: "US citizens based inside the US", pct: "75%" },
+  { flag: "👨‍👩‍👧", label: "Planning to relocate with family", pct: "52%" },
+  { flag: "📋", label: "No second residency yet", pct: "43%" },
+  { flag: "🌐", label: "Already hold multiple passports", pct: "21%" },
+  { flag: "🏠", label: "No offshore setup — single jurisdiction", pct: "55%" },
+  { flag: "📍", label: "Active in only one country", pct: "49%" },
 ];
 
 const MOBILITY_STAGES = [
@@ -176,7 +179,7 @@ const SCORING_DIMS = [
 const MARKET_CONTEXT = [
   { icon: "📈", title: "Record Outbound Mobility Demand", desc: "US citizenship renunciations and second-residency applications hit generational highs in 2023–24. Tax complexity, geopolitical hedging and lifestyle arbitrage are compounding — this audience is not a trend, it is a structural shift." },
   { icon: "🏰", title: "European Programs in Transition", desc: "Portugal ended its real-estate golden visa route. Greece caps remain open. Malta ENI stays selective and premium. The window is real and finite — urgency is structural, not manufactured. Partners who own the audience now own the conversion window." },
-  { icon: "🌴", title: "Caribbean Acceleration", desc: "3–6 month passport timelines and E-2 treaty routes back into the US make Grenada and other Caribbean CBI the fastest-growing segment for US holders seeking passport optionality. 16 of 22 Caribbean-interested respondents are US nationals." },
+  { icon: "🌴", title: "Caribbean Acceleration", desc: "Caribbean/Grenada overtakes Europe as the #1 requested jurisdiction at 44% of respondents. 3–6 month passport timelines plus E-2 treaty routes make it the fastest-moving segment — and the top pick for the American Plan-B crowd." },
   { icon: "🇺🇸", title: "The Inbound Engine (EB-5 / E-2)", desc: "26% of FBS respondents are foreign nationals seeking US entry via investor visas. This segment has decoupled from the outbound flow — it needs its own funnel, separate messaging, and partners who specialise in US immigration, not global mobility." },
 ];
 
@@ -466,8 +469,8 @@ export default function FBSPartnerReport() {
               <div className="es-card">
                 <div className="es-pct">74%</div>
                 <div className="es-title">🌍 Outbound — Global Mobility</div>
-                <div className="es-desc">US citizens and non-US nationals building second residencies, offshore structures, and exit optionality. Europe (Malta, Portugal, Greece) is the dominant destination cluster.</div>
-                <div className="es-note">97% of US respondents are going outbound</div>
+                <div className="es-desc">40% US citizens + 60% non-US nationals — all building second residencies and passports. Caribbean/Grenada leads at 44%, Malta 42%, Portugal & Greece at 39%. The American Plan-B is real.</div>
+                <div className="es-note">35 of 36 US respondents are going outbound</div>
               </div>
               <div className="es-card es-card--right">
                 <div className="es-pct es-pct--dim">26%</div>
@@ -572,9 +575,9 @@ export default function FBSPartnerReport() {
           <div className="dir-card dir-card--main">
             <div className="dir-pct">74%</div>
             <div className="dir-title">🌍 Outbound / Global Mobility</div>
-            <div className="dir-desc">US citizens and non-US nationals building second residencies, offshore structures, and exit optionality. Europe (Malta, Portugal, Greece) is the dominant destination cluster.</div>
+            <div className="dir-desc">40% US citizens + 60% non-US nationals building second residencies and passports. Caribbean/Grenada leads at 44%, Malta 42%, Portugal & Greece at 39%. Two distinct sub-audiences within this block.</div>
             <div className="dir-breakdown">
-              <div className="dir-row"><span>🇺🇸 US citizens going outbound</span><strong>97% of US respondents</strong></div>
+              <div className="dir-row"><span>🇺🇸 US citizens going outbound</span><strong>35 of 36 (97%)</strong></div>
               <div className="dir-row"><span>🌍 Non-US going outbound</span><strong>53% of non-US respondents</strong></div>
             </div>
           </div>
@@ -606,7 +609,7 @@ export default function FBSPartnerReport() {
         </div>
 
         <Takeaway>
-          <strong>74% are outbound and 43% have no second residency yet.</strong> Malta (42%), Portugal (38%) and Greece (32%) are the top three — making European partners the highest-priority partner category.
+          <strong>74% are outbound and 43% have no second residency yet.</strong> Caribbean/Grenada (44%) overtakes Malta (42%) as the #1 destination — US holders hedging passports with E-2 access. Portugal (39%) and Greece (39%) close the European tier.
         </Takeaway>
 
         {/* Demographics */}
