@@ -89,6 +89,7 @@ const INCORPORATION = [
   { flag: "🇸🇬", label: "Singapore", pct: 29, note: "Tier-1 reputation, territorial tax, strong banking" },
   { flag: "🇪🇪", label: "Estonia (e-Residency)", pct: 27, note: "Digital-first, 0% on undistributed profits" },
   { flag: "🇲🇹", label: "Malta", pct: 23, note: "EU access, effective 5% corporate rate via refunds" },
+  { flag: "🇺🇸", label: "US LLC", pct: 23, note: "Pass-through taxation, US market credibility, widely used by non-resident founders" },
   { flag: "🇦🇪", label: "UAE", pct: 21, note: "0% personal income tax, MENA gateway" },
 ];
 
@@ -151,8 +152,8 @@ const METHODOLOGY = [
 
 const DEMOGRAPHICS = [
   { flag: "🌍", label: "Non-US citizens", pct: "60%" },
-  { flag: "🇺🇸", label: "US citizens", pct: "40%" },
-  { flag: "🏠", label: "Non-US: living as local resident", pct: "60%" },
+  { flag: "🇺🇸", label: "US citizens outside the US", pct: "40%" },
+  { flag: "🏠", label: "Non-US: living in US", pct: "60%" },
   { flag: "🇺🇸", label: "US citizens based inside the US", pct: "75%" },
   { flag: "👨‍👩‍👧", label: "Planning to relocate with family", pct: "52%" },
   { flag: "📋", label: "No second residency yet", pct: "43%" },
