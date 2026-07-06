@@ -5,10 +5,10 @@ import React, { useEffect, useRef, useState } from "react";
 /* ─────────────────────────── DATA ─────────────────────────── */
 
 const HERO_STATS = [
-  { value: 91, suffix: "", label: "Qualified Submissions" },
-  { value: 82, suffix: "%", label: "Seeking Trusted Providers" },
-  { value: 87, suffix: "%", label: "Want Playbooks After" },
-  { value: 34, suffix: "%", label: "Near-Term / Move-Ready" },
+  { value: 649, suffix: "", label: "Total Registrations" },
+  { value: 364, suffix: "", label: "Unique Registrants" },
+  { value: 129, suffix: "", label: "Participated Online" },
+  { value: 91, suffix: "", label: "Survey Submissions" },
 ];
 
 const JURISDICTION_INTEREST = [
@@ -391,37 +391,48 @@ export default function FBSPartnerReport() {
             <a href="mailto:denis@fsummit.net" className="btn-accent">Partner with us →</a>
             <a href="#summary" className="btn-primary">Explore the Report</a>
           </div>
+          <div className="hero-stats">
+            {HERO_STATS.map((s, i) => (
+              <React.Fragment key={s.label}>
+                {i > 0 && <div className="hs-div" />}
+                <div className="hs-item">
+                  <div className="hs-num"><CountUp value={s.value} suffix={s.suffix} /></div>
+                  <div className="hs-lbl">{s.label}</div>
+                </div>
+              </React.Fragment>
+            ))}
+          </div>
         </div>
       </div>
 
       {/* ── 00 REPORT SUMMARY ── */}
       <Sec id="overview" num="00" badge="📋 Report Summary"
         title="What This Report Covers"
-        lead="Post-event intelligence from the Freedom Business Summit 2026 — USA Edition. 91 completed intent surveys, scored and segmented across jurisdiction, timeline, financial readiness and role.">
+        lead="Post-event intelligence from the Freedom Business Summit 2026 — USA Edition. 649 total registrations · 364 unique attendees · 129 participated online · 91 completed intent surveys, scored and tiered for partner routing.">
         <div className="overview-banner">
           <div className="ob-item">
+            <div className="ob-num">649</div>
+            <div className="ob-lbl">📋 Total Registrations</div>
+          </div>
+          <div className="ob-div" />
+          <div className="ob-item">
             <div className="ob-num">364</div>
-            <div className="ob-lbl">👥 Registered Attendees</div>
+            <div className="ob-lbl">👥 Unique Registrants</div>
+          </div>
+          <div className="ob-div" />
+          <div className="ob-item">
+            <div className="ob-num">129</div>
+            <div className="ob-lbl">💻 Participated Online</div>
           </div>
           <div className="ob-div" />
           <div className="ob-item">
             <div className="ob-num">91</div>
-            <div className="ob-lbl">📝 Qualified Survey Submissions</div>
+            <div className="ob-lbl">📝 Survey Submissions</div>
           </div>
           <div className="ob-div" />
           <div className="ob-item">
             <div className="ob-num">2</div>
             <div className="ob-lbl">📅 Event Days</div>
-          </div>
-          <div className="ob-div" />
-          <div className="ob-item">
-            <div className="ob-num">12</div>
-            <div className="ob-lbl">🎙 Sessions</div>
-          </div>
-          <div className="ob-div" />
-          <div className="ob-item">
-            <div className="ob-num">9</div>
-            <div className="ob-lbl">⏱ Hours Streamed</div>
           </div>
         </div>
         <div className="overview-highlights">
@@ -521,14 +532,23 @@ export default function FBSPartnerReport() {
       {/* ── 02 METHODOLOGY & SAMPLE ── */}
       <Sec id="methodology" num="02" badge="🔬 Methodology & Sample"
         title="How This Data Was Collected"
-        lead="Data flows from two connected sources — FBS registration and the Global Mobility Score Index assessment — into a single scored and tiered dataset.">
+        lead="649 total registrations · 364 unique attendees · 129 participated online — 91 completed both the intent survey and GMSI assessment, creating the qualified, scored dataset this report is built on.">
 
         {/* Funnel flow */}
         <div className="funnel-flow">
           <div className="ff-node">
             <div className="ff-num">364</div>
-            <div className="ff-lbl">Total Registered Attendees</div>
+            <div className="ff-lbl">Unique Registrants</div>
             <div className="ff-src">👥 Freedom Business Summit 2026</div>
+          </div>
+          <div className="ff-connector ff-connector--simple">
+            <div className="ff-conn-arrow">→</div>
+            <div className="ff-conn-mini">35% attended</div>
+          </div>
+          <div className="ff-node ff-node--mid">
+            <div className="ff-num">129</div>
+            <div className="ff-lbl">Participated Online</div>
+            <div className="ff-src">💻 Live event attendees</div>
           </div>
           <div className="ff-connector">
             <div className="ff-conn-steps">
@@ -540,8 +560,8 @@ export default function FBSPartnerReport() {
           </div>
           <div className="ff-node ff-node--final">
             <div className="ff-num">91</div>
-            <div className="ff-lbl">Qualified & Scored Submissions</div>
-            <div className="ff-src">📊 Global Mobility Score Index</div>
+            <div className="ff-lbl">Qualified & Scored</div>
+            <div className="ff-src">🎯 Partner-ready</div>
           </div>
         </div>
 
@@ -1351,6 +1371,9 @@ footer p{font-size:13px;color:rgba(255,255,255,.35);}
 .mig-val{font-size:14px;font-weight:600;color:var(--ink);line-height:1.5;}
 
 /* FUNNEL CONNECTOR REDESIGN */
+.ff-node--mid{background:#f3f4f6;}
+.ff-connector--simple{display:flex;flex-direction:column;align-items:center;padding:0 12px;gap:4px;flex-shrink:0;}
+.ff-conn-mini{font-size:10.5px;font-weight:700;color:var(--muted-2);letter-spacing:.04em;text-transform:uppercase;}
 .ff-conn-steps{display:flex;flex-direction:column;gap:6px;align-items:center;margin-bottom:8px;}
 .ff-conn-step{font-size:12px;font-weight:600;color:var(--ink);background:var(--bg-shaded);border:1px solid var(--border);border-radius:999px;padding:5px 13px;white-space:nowrap;}
 .ff-conn-plus{font-size:12px;font-weight:800;color:var(--muted-2);}
@@ -1387,9 +1410,9 @@ footer p{font-size:13px;color:rgba(255,255,255,.35);}
   .es-card--right{border-bottom:none;}
   .demo-grid{grid-template-columns:1fr;}
   .funnel-flow{flex-direction:column;}
-  .ff-connector{flex-direction:row;padding:12px 0;gap:10px;}
-  .ff-conn-track{width:2px;height:0;display:none;}
-  .ff-conn-arrow{font-size:16px;transform:rotate(90deg);}
+  .ff-connector,.ff-connector--simple{padding:6px 0;gap:4px;}
+  .ff-conn-track,.ff-conn-steps{display:none;}
+  .ff-conn-arrow{font-size:18px;transform:rotate(90deg);}
   .ff-node{padding:20px 16px;border-bottom:1px solid var(--border);}
   .ff-node--final{border-bottom:none;}
   .scoring-grid{grid-template-columns:1fr 1fr;}
