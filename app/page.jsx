@@ -293,28 +293,6 @@ function SBar({ value, emoji, label, sub, dark }) {
   );
 }
 
-function ConsensusViz() {
-  const [ref, seen] = useInView(0.2);
-  return (
-    <div className="cv-wrap" ref={ref}>
-      <div className="cv-left">
-        <div className="cv-emoji">📚</div>
-        <div className="cv-label">Pre-committed to post-summit playbooks</div>
-        <div className="cv-num"><CountUp value={87} suffix="%" /></div>
-        <div className="cv-sub">The single strongest consensus signal in the entire dataset — a clear green light for the post-summit playbook and intelligence product.</div>
-      </div>
-      <div className="cv-grid">
-        {Array.from({length: 100}, (_, i) => (
-          <div key={i}
-            className={"cv-dot" + (seen && i < 87 ? " cv-dot--on" : "")}
-            style={seen && i < 87 ? {transitionDelay: `${i * 8}ms`} : undefined}
-          />
-        ))}
-      </div>
-    </div>
-  );
-}
-
 function IndCard({ flag, label, pct, tags, color, border }) {
   const [ref, seen] = useInView(0.15);
   return (
@@ -474,7 +452,7 @@ export default function FBSPartnerReport() {
             <div className="ep-chip">
               <span className="ep-emoji">💵</span>
               <div className="ep-body">
-                <span className="ep-stat">$150K–$300K</span>
+                <span className="ep-stat">$150K–$1M+</span>
                 <span className="ep-lbl">Dominant income bracket</span>
               </div>
             </div>
@@ -515,7 +493,6 @@ export default function FBSPartnerReport() {
             </div>
           </div>
         </div>
-        <ConsensusViz />
         <div className="snap-bars">
           <SBar value={82} emoji="🤝" label="End-clients actively seeking trusted providers" sub="Only 18% are supply-side — that ratio defines the FBS value proposition" dark />
           <SBar value={55} emoji="👑" label="Founders, owners & C-suite" sub="Direct buying authority — no procurement committee" />
@@ -1346,17 +1323,6 @@ footer p{font-size:13px;color:rgba(255,255,255,.35);}
 .dr-cta-text{font-size:15px;color:rgba(255,255,255,.45);line-height:1.55;max-width:500px;}
 .dr-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
 
-/* CONSENSUS VIZ */
-.cv-wrap{display:flex;align-items:center;gap:36px;background:var(--ink-2);border-radius:20px;padding:28px 32px;margin-bottom:20px;}
-.cv-left{flex:1;min-width:0;}
-.cv-emoji{font-size:26px;margin-bottom:12px;}
-.cv-label{font-size:15px;font-weight:700;color:rgba(255,255,255,.8);line-height:1.4;margin-bottom:12px;}
-.cv-num{font-size:clamp(52px,7vw,68px);font-weight:900;letter-spacing:-.04em;color:var(--green);line-height:1;}
-.cv-sub{font-size:12.5px;color:rgba(255,255,255,.42);margin-top:10px;line-height:1.45;}
-.cv-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;flex-shrink:0;width:230px;}
-.cv-dot{aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.1);transition:background .25s ease;}
-.cv-dot--on{background:var(--green);}
-
 /* INCOME CARDS */
 .inc-card{background:var(--ic-bg,#fff);border:1.5px solid var(--ic-border,var(--border));border-radius:18px;padding:28px 24px;transition:transform .2s;}
 .inc-card:hover{transform:translateY(-3px);}
@@ -1440,9 +1406,6 @@ footer p{font-size:13px;color:rgba(255,255,255,.35);}
   .jr-row{grid-template-columns:24px 24px 1fr 42px;gap:8px;}
   .pipeline-split{grid-template-columns:1fr;}
   .hero-stats{grid-template-columns:1fr 1fr;gap:20px 12px;}
-  .cv-wrap{flex-direction:column;gap:20px;padding:22px 20px;}
-  .cv-grid{width:100%;max-width:280px;margin:0 auto;}
-  .cv-num{font-size:52px;}
   .mig{grid-template-columns:1fr;}
   .nav-inner{padding:0 16px;height:52px;}
   .nav-logo{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(100% - 148px);}
